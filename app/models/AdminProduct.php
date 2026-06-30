@@ -7,12 +7,12 @@ class AdminProduct {
         $this->db = Database::getInstance()->getConnection();
     }
 
-    public function create($name, $description, $price, $stock, $image, $categorieId) {
+    public function create($name, $description, $price, $stock, $image, $categorieId, $featured = 0) {
         $stmt = $this->db->prepare(
-            "INSERT INTO products (name, description, price, stock, image, id_categorie)
-             VALUES (?, ?, ?, ?, ?, ?)"
+            "INSERT INTO products (name, description, price, stock, image, id_categorie, featured)
+             VALUES (?, ?, ?, ?, ?, ?, ?)"
         );
-        return $stmt->execute([$name, $description, $price, $stock, $image, $categorieId]);
+        return $stmt->execute([$name, $description, $price, $stock, $image, $categorieId, $featured ? 1 : 0]);
     }
 
     public function update($id, $name, $description, $price, $stock) {
