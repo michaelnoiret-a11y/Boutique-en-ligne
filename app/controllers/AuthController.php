@@ -41,6 +41,7 @@ class AuthController {
             'user'    => [
                 'id'     => $user['id_user'],
                 'pseudo' => $user['pseudo'],
+                'email'  => $user['email'],
                 'role'   => $user['role'],
                 'xp'     => $user['xp'],
                 'level'  => $user['level'],
@@ -69,11 +70,43 @@ class AuthController {
             'user' => [
                 'id'     => $user['id_user'],
                 'pseudo' => $user['pseudo'],
+                'email'  => $user['email'],
                 'role'   => $user['role'],
                 'xp'     => $user['xp'],
                 'level'  => $user['level'],
             ],
         ]);
+    }
+
+    public function updateProfile() {
+        header('Content-Type: application/json');
+        $userId = $_SESSION['id_user'] ?? null;
+
+        if (!$userId) {
+            http_response_code(401);
+            echo json_encode(['error' => 'Non connecté']);
+            return;
+        }
+
+        $data = json_decode(file_get_contents('php://input'), true);
+
+        if (empty($data['pseudo']) || empty($data['email'])) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Pseudo et email requis']);
+            return;
+        }
+
+        $success = $this->model->update(
+            (int) $userId,
+            trim($data['pseudo']),
+            trim($data['email']),
+            !empty($data['password']) ? $data['password'] : null
+        );
+
+        echo json_encode($success
+            ? ['message' => 'Profil mis à jour']
+            : ['error'   => 'Erreur lors de la mise à jour']
+        );
     }
 
     public function logout() {
