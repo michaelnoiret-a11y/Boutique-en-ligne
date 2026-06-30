@@ -81,11 +81,12 @@ class AdminController {
 
         $this->productModel->create(
             $data['name'],
-            $data['description'] ?? null,
+            $data['description']  ?? null,
             $data['price'],
-            $data['stock']       ?? 0,
-            $data['image']       ?? null,
-            $data['id_categorie'] ?? null
+            $data['stock']        ?? 0,
+            $data['image']        ?? null,
+            $data['id_categorie'] ?? null,
+            $data['featured']     ?? 0
         );
         echo json_encode(['message' => 'Produit ajouté']);
     }
