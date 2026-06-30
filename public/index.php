@@ -45,6 +45,14 @@ $router->get('/api/products', function () {
     (new ProductController())->index();
 });
 
+$router->get('/api/products/featured', function () {
+    (new ProductController())->featured();
+});
+
+$router->get('/api/products/latest', function () {
+    (new ProductController())->latest();
+});
+
 $router->get('/api/product', function () {
     (new ProductController())->show();
 });
@@ -65,6 +73,10 @@ $router->post('/api/auth/login', function () {
 
 $router->get('/api/auth/me', function () {
     (new AuthController())->me();
+});
+
+$router->post('/api/auth/update', function () {
+    (new AuthController())->updateProfile();
 });
 
 $router->post('/api/auth/logout', function () {
