@@ -9,8 +9,19 @@ class ProductController {
 
     public function index() {
         header('Content-Type: application/json');
-        $search = isset($_GET['q']) ? trim($_GET['q']) : null;
-        echo json_encode($this->model->getAll($search ?: null));
+        $search     = isset($_GET['q'])        ? trim($_GET['q'])       : null;
+        $categoryId = isset($_GET['category']) ? (int) $_GET['category'] : null;
+        echo json_encode($this->model->getAll($search ?: null, $categoryId ?: null));
+    }
+
+    public function featured() {
+        header('Content-Type: application/json');
+        echo json_encode($this->model->getFeatured());
+    }
+
+    public function latest() {
+        header('Content-Type: application/json');
+        echo json_encode($this->model->getLatest(4));
     }
 
     public function show() {
