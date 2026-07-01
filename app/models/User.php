@@ -34,10 +34,16 @@ class User {
         );
         return $stmt->execute([$amount, $amount, $userId]);
     }
-    public function update(string $pseudo, string $email, string $password): bool {
+    public function update(int $id, string $pseudo, string $email, ?string $password): bool {
+        if ($password) {
+            $stmt = $this->db->prepare(
+                "UPDATE users SET pseudo=?, email=?, password=? WHERE id_user=?"
+            );
+            return $stmt->execute([$pseudo, $email, password_hash($password, PASSWORD_BCRYPT), $id]);
+        }
         $stmt = $this->db->prepare(
-            "UPDATE INTO users (pseudo, email, password) VALUES (?, ?, ?)"
+            "UPDATE users SET pseudo=?, email=? WHERE id_user=?"
         );
-        return $stmt->execute([$pseudo, $email, password_hash($password, PASSWORD_BCRYPT)]);
+        return $stmt->execute([$pseudo, $email, $id]);
     }
 }
