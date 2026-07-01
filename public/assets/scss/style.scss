@@ -68,6 +68,8 @@ header {
     display:         flex;
     justify-content: space-between;
     align-items:     center;
+    flex-wrap:       wrap;
+    gap:             8px;
     padding:         10px 20px;
     background:      $card2;
     position:        sticky;
@@ -84,9 +86,26 @@ header {
     }
 
     nav {
-        display:     flex;
-        gap:         8px;
+        display:  flex;
+        flex-wrap: wrap;
+        gap:      6px;
         align-items: center;
+    }
+
+    @media (max-width: $bp-sm) {
+        padding: 8px 12px;
+
+        .img-logo { height: 60px; }
+
+        nav {
+            width:           100%;
+            justify-content: center;
+
+            button {
+                padding:   7px 10px;
+                font-size: 0.78rem;
+            }
+        }
     }
 }
 
@@ -398,6 +417,153 @@ select {
 
     strong { font-size: .95rem; }
     span   { font-size: .8rem; color: $muted; }
+}
+
+// ====================================================
+// FILTRE CATÉGORIES
+// ====================================================
+.category-filter,
+.subcategory-filter {
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        8px;
+    margin:     14px 0 6px;
+}
+
+.subcategory-filter { margin-top: 6px; }
+
+.filter-pill {
+    background:    $card2;
+    color:         $muted;
+    border:        1px solid rgba($primary, 0.35);
+    border-radius: 20px;
+    padding:       6px 16px;
+    font-size:     0.85rem;
+    cursor:        pointer;
+    transition:    all 0.2s ease;
+
+    &:hover {
+        border-color: $primary;
+        color:        $text;
+        transform:    none;
+        opacity:      1;
+    }
+
+    &.active {
+        background:   $primary;
+        color:        white;
+        border-color: $primary;
+    }
+
+    &--sub {
+        padding:   4px 12px;
+        font-size: 0.78rem;
+        background: rgba($primary, 0.08);
+    }
+}
+
+// ====================================================
+// PROFIL — MESSAGE DE RETOUR
+// ====================================================
+#profile-msg {
+    margin-top: 10px;
+    font-size:  0.9rem;
+    color:      $muted;
+    min-height: 1.2em;
+}
+
+// ====================================================
+// SECTIONS ACCUEIL
+// ====================================================
+.section-title {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+}
+
+// ── Produits phares ───────────────────────────────
+.featured-section {
+    background: linear-gradient(135deg, #16123a 0%, #1a1a2e 100%);
+    padding:    24px 0;
+    border-bottom: 1px solid rgba($primary, 0.25);
+}
+
+.featured-card {
+    position: relative;
+    border:   1px solid rgba($primary, 0.3);
+
+    &:hover {
+        border-color: $primary;
+        box-shadow:   0 15px 35px rgba($primary, 0.3);
+    }
+
+    img, .img-placeholder { max-height: 220px; }
+}
+
+.badge-featured {
+    position:      absolute;
+    top:           10px;
+    right:         10px;
+    background:    linear-gradient(135deg, #f59e0b, #d97706);
+    color:         #1a1a2e;
+    font-size:     0.75rem;
+    font-weight:   bold;
+    padding:       4px 10px;
+    border-radius: 20px;
+    z-index:       1;
+}
+
+// ── Derniers produits ─────────────────────────────
+.latest-section {
+    padding:       24px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.latest-grid {
+    display:               grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:                   15px;
+
+    @media (min-width: $bp-lg) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.latest-card {
+    position: relative;
+
+    img, .img-placeholder { max-height: 160px; }
+
+    h3 { font-size: 0.95rem; margin: 8px 0 4px; }
+}
+
+.badge-new {
+    position:      absolute;
+    top:           10px;
+    right:         10px;
+    background:    $success;
+    color:         white;
+    font-size:     0.72rem;
+    font-weight:   bold;
+    padding:       3px 9px;
+    border-radius: 20px;
+    z-index:       1;
+}
+
+// ── Checkbox phare (admin) ────────────────────────
+.featured-toggle {
+    display:     flex;
+    align-items: center;
+    gap:         8px;
+    margin:      10px 0;
+    cursor:      pointer;
+    color:       $text;
+    font-size:   0.9rem;
+
+    input[type="checkbox"] {
+        width:  18px;
+        height: 18px;
+        margin: 0;
+        cursor: pointer;
+        accent-color: $primary;
+    }
 }
 
 // ====================================================
