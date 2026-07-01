@@ -7,7 +7,7 @@ function showSection(name) {
     if (section) section.classList.add('active');
 
     if (name === 'cart')    loadCart();
-    if (name === 'profile') loadOrders();
+    if (name === 'profile') { loadOrders(); populateProfileForm(); }
     if (name === 'admin')   loadAdminSection();
 }
 
@@ -106,6 +106,51 @@ async function restoreSession() {
     } catch (e) {
         localStorage.removeItem('user');
     }
+}
+
+// ── MODIFIER LE PROFIL ───────────────────────────────────────
+function populateProfileForm() {
+    if (!currentUser) return;
+    document.getElementById('edit-pseudo').value    = currentUser.pseudo || '';
+    document.getElementById('edit-email').value     = currentUser.email  || '';
+    document.getElementById('edit-password').value  = '';
+    document.getElementById('edit-password2').value = '';
+    document.getElementById('profile-msg').textContent = '';
+}
+
+async function updateProfile() {
+    const pseudo  = document.getElementById('edit-pseudo').value.trim();
+    const email   = document.getElementById('edit-email').value.trim();
+    const pwd     = document.getElementById('edit-password').value;
+    const pwd2    = document.getElementById('edit-password2').value;
+    const msg     = document.getElementById('profile-msg');
+
+    msg.textContent = '';
+    msg.className   = '';
+
+    if (!pseudo || !email) { msg.textContent = 'Pseudo et email requis.'; return; }
+    if (pwd && pwd !== pwd2) { msg.textContent = 'Les mots de passe ne correspondent pas.'; return; }
+
+    const res  = await fetch(BASE_URL + '/api/auth/update', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ pseudo, email, password: pwd || null }),
+    });
+    const data = await res.json();
+
+    if (data.error) {
+        msg.textContent = '❌ ' + data.error;
+        return;
+    }
+
+    currentUser.pseudo = pseudo;
+    currentUser.email  = email;
+    localStorage.setItem('user', JSON.stringify(currentUser));
+    document.getElementById('user-pseudo').innerText = pseudo;
+
+    document.getElementById('edit-password').value  = '';
+    document.getElementById('edit-password2').value = '';
+    msg.textContent = '✅ Profil mis à jour !';
 }
 
 // Init — restaure la session dès le chargement de la page
