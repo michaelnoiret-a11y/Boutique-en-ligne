@@ -31,15 +31,38 @@ $apiBase    = $apiBase    ?? '';
 
     <!-- ── PRODUITS ─────────────────────────────────────── -->
     <section class="page active" id="section-products">
+
+        <!-- Produits phares -->
+        <div class="featured-section" id="featured-section">
+            <div class="container">
+                <h2 class="section-title">⭐ Produits phares</h2>
+                <div class="grid" id="featured-products"></div>
+            </div>
+        </div>
+
+        <!-- Derniers produits -->
+        <div class="latest-section">
+            <div class="container">
+                <h2 class="section-title">🆕 Nouveautés</h2>
+                <div class="latest-grid" id="latest-products"></div>
+            </div>
+        </div>
+
+        <!-- Catalogue complet -->
         <div class="container">
             <div class="search-bar">
-                <input type="text" id="search-input" placeholder="🔍 Rechercher un product…" oninput="onSearch(this.value)" />
+                <input type="text" id="search-input" placeholder="🔍 Rechercher un produit…" oninput="onSearch(this.value)" />
             </div>
+
+            <!-- Filtre par catégorie -->
+            <div class="category-filter" id="category-filter"></div>
+            <div class="subcategory-filter" id="subcategory-filter"></div>
+
             <p id="search-status" class="search-status"></p>
-            
-            <h2>Inventaire</h2>
+            <h2 class="section-title">📦 Inventaire</h2>
             <div class="grid" id="products"></div>
         </div>
+
     </section>
 
     <!-- ── PANIER ─────────────────────────────────────────── -->
@@ -93,6 +116,16 @@ $apiBase    = $apiBase    ?? '';
                 <div id="orders-list"></div>
             </div>
 
+            <!-- Modifier le profil -->
+            <div class="card" style="margin-top:20px;">
+                <h2>✏️ Modifier mon profil</h2>
+                <input id="edit-pseudo"    type="text"     placeholder="Pseudo" />
+                <input id="edit-email"     type="email"    placeholder="Email" />
+                <input id="edit-password"  type="password" placeholder="Nouveau mot de passe (laisser vide pour ne pas changer)" />
+                <input id="edit-password2" type="password" placeholder="Confirmer le mot de passe" />
+                <button class="btn-primary" onclick="updateProfile()">💾 Sauvegarder</button>
+                <p id="profile-msg"></p>
+            </div>
 
         </div>
     </section>
@@ -120,6 +153,11 @@ $apiBase    = $apiBase    ?? '';
                             <option value="">— Catégories —</option>
                         </select>
                     </div>
+
+                    <label class="featured-toggle">
+                        <input type="checkbox" id="p-featured" />
+                        ⭐ Produit phare (affiché en tête de page)
+                    </label>
 
                     <div class="image-input">
                         <p class="image-label">Image — URL ou fichier</p>
