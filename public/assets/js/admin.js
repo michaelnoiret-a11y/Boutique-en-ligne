@@ -83,6 +83,7 @@ async function addProduct(e) {
             stock:        parseInt(document.getElementById('p-stock').value),
             id_categorie: document.getElementById('p-category').value || null,
             image:        imageUrl || null,
+            featured:     document.getElementById('p-featured').checked ? 1 : 0,
         }),
     });
     const data = await res.json();
@@ -93,7 +94,9 @@ async function addProduct(e) {
         document.getElementById('admin-form').reset();
         document.getElementById('p-image-preview').style.display = 'none';
         loadAdminProducts();
-        loadProducts(); // rafraîchit aussi le catalogue public
+        loadProducts();
+        loadFeaturedProducts();
+        loadLatestProducts();
     }
 }
 
